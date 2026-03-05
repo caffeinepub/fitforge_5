@@ -1,0 +1,218 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit[wght].woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    /* Dark fitness theme as default */
+    --background: 0.1 0.008 260;
+    --foreground: 0.97 0.005 260;
+    --card: 0.14 0.012 260;
+    --card-foreground: 0.97 0.005 260;
+    --popover: 0.16 0.014 260;
+    --popover-foreground: 0.97 0.005 260;
+    --primary: 0.72 0.19 220;
+    --primary-foreground: 0.1 0.008 260;
+    --secondary: 0.18 0.016 260;
+    --secondary-foreground: 0.97 0.005 260;
+    --muted: 0.2 0.014 260;
+    --muted-foreground: 0.62 0.014 260;
+    --accent: 0.72 0.19 220;
+    --accent-foreground: 0.1 0.008 260;
+    --destructive: 0.65 0.22 25;
+    --destructive-foreground: 0.97 0.005 260;
+    --border: 0.28 0.02 260;
+    --input: 0.22 0.018 260;
+    --ring: 0.72 0.19 220;
+
+    /* Macro colors */
+    --protein: 0.72 0.18 50;
+    --carbs: 0.72 0.18 140;
+    --fats: 0.72 0.18 300;
+    --calories: 0.72 0.19 220;
+
+    /* Chart colors */
+    --chart-1: 0.72 0.19 220;
+    --chart-2: 0.72 0.18 50;
+    --chart-3: 0.72 0.18 140;
+    --chart-4: 0.72 0.18 300;
+    --chart-5: 0.65 0.22 25;
+
+    --sidebar: 0.12 0.01 260;
+    --sidebar-foreground: 0.97 0.005 260;
+    --sidebar-primary: 0.72 0.19 220;
+    --sidebar-primary-foreground: 0.1 0.008 260;
+    --sidebar-accent: 0.18 0.016 260;
+    --sidebar-accent-foreground: 0.97 0.005 260;
+    --sidebar-border: 0.28 0.02 260;
+    --sidebar-ring: 0.72 0.19 220;
+  }
+
+  .light {
+    --background: 0.97 0.005 260;
+    --foreground: 0.1 0.008 260;
+    --card: 0.99 0.003 260;
+    --card-foreground: 0.1 0.008 260;
+    --popover: 0.99 0.003 260;
+    --popover-foreground: 0.1 0.008 260;
+    --primary: 0.55 0.22 220;
+    --primary-foreground: 0.99 0.003 260;
+    --secondary: 0.93 0.01 260;
+    --secondary-foreground: 0.1 0.008 260;
+    --muted: 0.93 0.01 260;
+    --muted-foreground: 0.5 0.02 260;
+    --accent: 0.93 0.01 260;
+    --accent-foreground: 0.1 0.008 260;
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.99 0.003 260;
+    --border: 0.88 0.01 260;
+    --input: 0.88 0.01 260;
+    --ring: 0.55 0.22 220;
+    --protein: 0.6 0.18 50;
+    --carbs: 0.5 0.18 140;
+    --fats: 0.55 0.18 300;
+    --calories: 0.55 0.22 220;
+    --chart-1: 0.55 0.22 220;
+    --chart-2: 0.6 0.18 50;
+    --chart-3: 0.5 0.18 140;
+    --chart-4: 0.55 0.18 300;
+    --chart-5: 0.55 0.22 25;
+    --sidebar: 0.95 0.008 260;
+    --sidebar-foreground: 0.1 0.008 260;
+    --sidebar-primary: 0.55 0.22 220;
+    --sidebar-primary-foreground: 0.99 0.003 260;
+    --sidebar-accent: 0.93 0.01 260;
+    --sidebar-accent-foreground: 0.1 0.008 260;
+    --sidebar-border: 0.88 0.01 260;
+    --sidebar-ring: 0.55 0.22 220;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  html.light {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Outfit", system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+}
+
+/* Macro gradient progress bars */
+.progress-protein [data-state] > div,
+.progress-protein > div {
+  background: oklch(var(--protein));
+}
+.progress-carbs > div {
+  background: oklch(var(--carbs));
+}
+.progress-fats > div {
+  background: oklch(var(--fats));
+}
+.progress-calories > div {
+  background: oklch(var(--calories));
+}
+
+/* Calorie ring */
+.calorie-ring {
+  filter: drop-shadow(0 0 12px oklch(var(--calories) / 0.4));
+}
+
+/* Glass card effect */
+.glass-card {
+  background: oklch(var(--card) / 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid oklch(var(--border) / 0.6);
+}
+
+/* Smooth scrolling */
+.scroll-smooth {
+  scroll-behavior: smooth;
+}
+
+/* Bottom nav safe area */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Hide scrollbar but allow scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Animated gradient text */
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, oklch(0.72 0.19 220), oklch(0.72 0.18 180), oklch(0.82 0.15 200));
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Pulse animation for active nav */
+@keyframes nav-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Custom scrollbar for desktop */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(var(--border));
+  border-radius: 2px;
+}
+
+/* Macro bar animations */
+@keyframes bar-fill {
+  from { width: 0%; }
+  to { width: var(--target-width); }
+}
+
+/* Focus visible styles */
+:focus-visible {
+  outline: 2px solid oklch(var(--ring));
+  outline-offset: 2px;
+}
